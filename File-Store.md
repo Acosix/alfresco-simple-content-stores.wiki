@@ -1,6 +1,9 @@
 # Purpose
 This store is the equivalent of the default implementation of a file-based content store that comes with Alfresco out-of-the-box. Only minor adaptions have been made to make the content store work with the simplified alfresco-global configuration approach. The store allows storing of any content within a defined path of a file system accessible to the server process.
 
+# Relation with other stores
+
+This type of store is always at the end of a potential chain of stores. Stores that facade or route between other stores can be put in front of it to add features to it that this type itself does not support.
 
 # Supported configuration properties
 
