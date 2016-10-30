@@ -1,7 +1,6 @@
 # Purpose
 This store can be used as a facade to other stores in order to transparently compress / decompress content stored in those backing stores. E.g. if this store is put in front of a [file store](File-Store), the contents on the file system will be compressed / decompressed without the file store even being aware of it. That way the feature of compression can be easily combined with any other store.
 
-
 # Supported configuration properties
 
 This store can be selected by using the store type **_compressingFacadeStore_**.
