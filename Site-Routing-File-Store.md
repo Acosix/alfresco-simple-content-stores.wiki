@@ -1,6 +1,9 @@
 # Purpose
 This store is an enhanced variant of the standard [file store](File-Store) that allows storing file-base content in potentially different locations based on the short name or preset of the site a specific node is contained in. It also supports moving of content between those locations when the node is copied or moved into a site with a different storage location.
 
+# Relation with other stores
+
+This type of store is always at the end of a potential chain of stores. Stores that facade or route between other stores can be put in front of it to add features to it that this type itself does not support.
 
 # Supported configuration properties
 
