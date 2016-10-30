@@ -38,7 +38,7 @@ simpleContentStores.enabled=true
 # (multiple stores can be listed in comma-separated fashion)
 simpleContentStores.customStores=myEncryptingStore
 # use the store as the global standard (instead of default fileContentStore)
-simpleContentStores.rootStore=myCompressingStore
+simpleContentStores.rootStore=myEncryptingStore
 
 # define myEncryptingStore as an encrypting store
 simpleContentStores.customStore.myEncryptingStore.type=encryptingFacadeStore
