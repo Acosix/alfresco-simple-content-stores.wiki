@@ -1,18 +1,10 @@
 # Purpose
 This store is the equivalent of the default implementation of a file-based content store that comes with Alfresco out-of-the-box. Only minor adaptions have been made to make the content store work with the simplified alfresco-global configuration approach. The store allows storing of any content within a defined path of a file system accessible to the server process.
 
-# Configuration example
-
-```text
-# enable the addon
-simpleContentStores.enabled=true
-# define the names of stores to configure (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.rootStore=myCustomFileStore
-
-TBD
-```
 
 # Supported configuration properties
+
+This store can be selected by using the store type **_standardFileStore_**.
 
 | name | type | description | default | optional |
 | :---| :--- | :--- | :--- | :--- |
@@ -23,3 +15,22 @@ TBD
 | deleteEmptyDirs | value | true/false to allow store to delete empty directories | false | yes |
 | fixedLimit | value | the fixed file size limit for content items stored in this store | | yes |
 | contentLimitProvider | ref | the limit provider for content items stored in this store | | yes |
+
+# Configuration example
+
+```text
+# enable the addon
+simpleContentStores.enabled=true
+
+# define the names of stores to configure
+# (multiple stores can be listed in comma-separated fashion)
+simpleContentStores.rootStore=myCustomFileStore
+
+# define myCustomFileStore as a file store
+simpleContentStores.customStore.myCustomFileStore.type=standardFileStore
+# mandatory root directory path
+simpleContentStores.customStore.myCustomFileStore.value.rootDirectory=/srv/alfresco/alf_data/myContentStore
+simpleContentStores.customStore.myCustomFileStore.value.deleteEmptyDirs=true
+# limit content to 100 MiB per file
+simpleContentStores.customStore.myCustomFileStore.value.fixedLimit=true=104857600
+```
