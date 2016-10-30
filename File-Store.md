@@ -24,6 +24,8 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
+simpleContentStores.customStores=myCustomFileStore
+# use the store as the global standard (instead of default fileContentStore)
 simpleContentStores.rootStore=myCustomFileStore
 
 # define myCustomFileStore as a file store
