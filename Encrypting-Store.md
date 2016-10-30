@@ -1,6 +1,10 @@
 # Purpose
 This store can be used as a facade to other stores in order to transparently encrypt / decrypt content stored in those backing stores. E.g. if this store is put in front of a [file store](File-Store), the contents on the file system will be encrypted / decrypted without the file store even being aware of it. That way the feature of encryption can be easily combined with any other store.
 
+# Relation with other stores
+
+TODO
+
 # Supported configuration properties
 
 This store can be selected by using the store type **_encryptingFacadeStore_**.
