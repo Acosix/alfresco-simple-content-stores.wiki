@@ -11,6 +11,5 @@
 - [Site Routing](Site-Routing-Store)
 - [Site Routing File](Site-Routing-File-Store)
 - [Tenant Routing](Tenant-Routing-Store)
-- [Tenant Routing File](Tenant-Routing-File-Store)
 - [Caching](Caching-Store)
 - [Aggregating](Aggregating-Store)
