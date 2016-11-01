@@ -1,6 +1,7 @@
 # General
 - [Build](Build)
 - [Installation](Installation)
+- [Store configuration via alfresco-global.properties](Properties-Configuration)
 
 # Supported Stores
 - [File](File-Store)
