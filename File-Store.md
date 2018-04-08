@@ -37,5 +37,5 @@ simpleContentStores.customStore.myCustomFileStore.type=standardFileStore
 simpleContentStores.customStore.myCustomFileStore.value.rootDirectory=/srv/alfresco/alf_data/myContentStore
 simpleContentStores.customStore.myCustomFileStore.value.deleteEmptyDirs=true
 # limit content to 100 MiB per file
-simpleContentStores.customStore.myCustomFileStore.value.fixedLimit=true=104857600
+simpleContentStores.customStore.myCustomFileStore.value.fixedLimit=104857600
 ```
