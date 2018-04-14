@@ -25,14 +25,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=myCompressingStore
+simpleContentStores.customStores=myCompressingStore,defaultTenantFileContentStore
 # use the store as the global standard (instead of default fileContentStore)
 simpleContentStores.rootStore=myCompressingStore
 
 # define myCompressingStore as a compressing store
 simpleContentStores.customStore.myCompressingStore.type=compressingFacadeStore
-# store compressed content in the default fileContentStore ("facade" the fileContentStore)
-simpleContentStores.customStore.myCompressingStore.ref.backingStore=fileContentStore
+# store compressed content in the default fileContentStore ("facade" the defaultTenantFileContentStore)
+simpleContentStores.customStore.myCompressingStore.ref.backingStore=defaultTenantFileContentStore
 # only compress content we know is text-based
 simpleContentStores.customStore.myCompressingStore.list.value.mimetypesToCompress=text/*,application/json,application/xhtml+xml,image/svg+xml,application/eps,application/x-javascript,application/atom+xml,application/rss+xml,message/rfc822
 ```
