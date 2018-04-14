@@ -39,7 +39,7 @@ simpleContentStores.enabled=true
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
 simpleContentStores.customStores=siteFileContentStore
-# use the store as the global standard (instead of default fileContentStore)
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=siteFileContentStore
 
 # define siteFileContentStore as a site routing file store
@@ -47,10 +47,10 @@ simpleContentStores.customStore.siteFileContentStore.type=siteRoutingFileStore
 # default root for all content not in sites or without special mapping
 simpleContentStores.customStore.siteFileContentStore.value.rootDirectory=${dir.contentstore}
 # root directory + protocol for site "My Site"
-simpleContentStores.customStore.siteFileContentStore.map.rootAbsolutePathsBySite.value.my-site=${dir.root}/my-site-contentstore
+simpleContentStores.customStore.siteFileContentStore.map.rootAbsolutePathsBySite.value.my-site=${dir.root}/contentstore.site
 simpleContentStores.customStore.siteFileContentStore.map.protocolsBySite.value.my-site=my-site-store
 # root directory + protocol for all sites of preset "site-dashboard" (except those with specific site root)
-simpleContentStores.customStore.siteFileContentStore.map.rootAbsolutePathsBySitePreset.value.site-dashboard=${dir.root}/site-dashboard-contentstore
+simpleContentStores.customStore.siteFileContentStore.map.rootAbsolutePathsBySitePreset.value.site-dashboard=${dir.root}/contentstore.site-dashboard
 simpleContentStores.customStore.siteFileContentStore.map.protocolsBySitePreset.value.site-dashboard=site-dashboard-store
 # activate relocation on move / copy
 simpleContentStores.customStore.siteFileContentStore.value.moveStoresOnNodeMoveOrCopy=true
