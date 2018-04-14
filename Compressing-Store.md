@@ -26,7 +26,7 @@ simpleContentStores.enabled=true
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
 simpleContentStores.customStores=myCompressingStore,defaultTenantFileContentStore
-# use the store as the global standard (instead of default fileContentStore)
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=myCompressingStore
 
 # define myCompressingStore as a compressing store
