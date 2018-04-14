@@ -37,14 +37,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=dummyStore,myAggregatingStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=dummyStore,myAggregatingStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=myAggregatingStore
 
 # define myAggregatingStore as an aggregating store
 simpleContentStores.customStore.myAggregatingStore.type=aggregatingStore
 # store all new content into the default file content store and prefer for read if content is stored there
-simpleContentStores.customStore.myAggregatingStore.ref.primaryStore=fileContentStore
+simpleContentStores.customStore.myAggregatingStore.ref.primaryStore=defaultTenantFileContentStore
 # use dummy only to provide content if not found in fileContentStore
 simpleContentStores.customStore.myAggregatingStore.list.ref.secondaryStores=dummyStore
 
