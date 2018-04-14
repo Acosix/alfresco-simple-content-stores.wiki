@@ -36,14 +36,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=myEncryptingStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=myEncryptingStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=myEncryptingStore
 
 # define myEncryptingStore as an encrypting store
 simpleContentStores.customStore.myEncryptingStore.type=encryptingFacadeStore
-# store encrypted content in the default fileContentStore ("facade" the fileContentStore)
-simpleContentStores.customStore.myEncryptingStore.ref.backingStore=fileContentStore
+# store encrypted content in the default fileContentStore ("facade" the defaultTenantFileContentStore)
+simpleContentStores.customStore.myEncryptingStore.ref.backingStore=defaultTenantFileContentStore
 # load the master key from the key store file keystore.jks located e.g. in <tomcat>/shared/classes/keystore.jks
 simpleContentStores.customStore.myEncryptingStore.value.keyStorePath=classpath:keystore.jks
 # set the aliases / passwords necessary to access the master key inside the key store
