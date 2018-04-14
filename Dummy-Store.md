@@ -1,7 +1,7 @@
 # Purpose
 This store is primarily intended to be used in test or development environments that need to use a replica of the production database e.g. to reproduce an issue or test content model migrations. Typically the actual content of documents is not necessarily relevant for these tests and in some cases it may be prohibited to copy the entire content store or have access to it due to the existence of sensitive content therein. In such cases it would be preferable to be able to "fake" content to be able to test with metadata only but still avoid issues due to missing content. The dummy store "fakes" content in the following ways:
 
-* provide a mimetype-specific dummy file if provided in specific lookup paths (&lt;tomcat%gt;/webapps/alfresco/classes/alfresco/module/\*/dummyFallbackContentStore/dummy.&lt;file-extension&gt; or &lt;tomcat%gt;/shared/classes/alfresco/extension/dummyFallbackContentStore/dummy.&lt;file-extension&gt;)
+* provide a mimetype-specific dummy file if provided in specific lookup paths (&lt;tomcat&gt;/webapps/alfresco/classes/alfresco/module/\*/dummyFallbackContentStore/dummy.&lt;file-extension&gt; or &lt;tomcat%gt;/shared/classes/alfresco/extension/dummyFallbackContentStore/dummy.&lt;file-extension&gt;)
 * provide a mimetype-specific test file included in Alfresco for performing transformation tests (e.g. via [OOTBee Support Tools addon](https://github.com/OrderOfTheBee/ootbee-support-tools/wiki/Test%20Transform#test-transform))
 * provide a file via transformation of a dummy file provided in specific lookup paths (e.g. create a PDF from text file)
 
