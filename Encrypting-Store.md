@@ -1,6 +1,8 @@
 # Purpose
 This store can be used as a facade to other stores in order to transparently encrypt / decrypt content stored in those backing stores. E.g. if this store is put in front of a [file store](File-Store), the contents on the file system will be encrypted / decrypted without the file store even being aware of it. That way the feature of encryption can be easily combined with any other store.
 
+This store is only available for Alfresco 5.0+. The branch specific to Alfresco 4.2 does not contain it since the core APIs of Alfresco in this version do not provide the means to store encryption keys for content URLs in the database.
+
 # Relation with other stores
 
 TODO
