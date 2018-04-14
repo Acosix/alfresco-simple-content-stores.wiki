@@ -1,16 +1,29 @@
-This project does **NOT** use the Alfresco SDK and as such does not support any of the SDK-specific features. The decision not to use the SDK has been made deliberately to avoid being encumbered by its assumptions, internal hard-coding and potential compatibility issues with 3rd party plugins, which are bound to grow more numerous with the "uber-plugin" strategy in SDK 3.
-Nevertheless this project aims to produce artifacts that will always be compatible with SDK-based dependency management and can thus be easily integrated in any project using the SDK.
+This project can be built simply by executing the standard Maven build lifecycles for package, install or deploy depending on the intent for further processing. A Java Development Kit (JDK) version 8 or higher is required for the build of the master branch, while the branches targeting Alfresco 4.2 and 5.0/5.1 require Java 7.
 
-## Dependencies / Environment
+By inheritance from the Acosix Alfresco Maven framework, this project uses the [Maven Toolchains plugin](http://maven.apache.org/plugins/maven-toolchains-plugin/) to allow cross-compilation against different Java versions. This is used in the branches targeting Alfresco 4.2 and 5.0/5.1. In order to build the project it is necessary to provide a basic toolchain configuration via the user specific Maven configuration home (usually ~/.m2/). That file (toolchains.xml) only needs to list the path to a compatible JDK for the Java version required by this project. The following is a sample file defining a Java 7 and 8 development kit.
 
-This project requires a JDK of version 8 or newer to build it. Any older Java version is no longer supported by Oracle and as such should typically no longer be used. This means that this addon can only be used in Alfresco **5.0 or higher** unless a custom build is performed against an older JDK.
-
-## Goals
-
-A normal build of the project can be triggered by invoking the Maven goal(s) _package_ or _install_ (latter if you need to reference the module in another local project). You may optionally include the _clean_ goal to guarantee a complete fresh build is performed regardless of previously cached build results.
-
-```sh
-mvn clean install
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<toolchains xmlns="http://maven.apache.org/TOOLCHAINS/1.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/TOOLCHAINS/1.1.0 http://maven.apache.org/xsd/toolchains-1.1.0.xsd">
+  <toolchain>
+    <type>jdk</type>
+    <provides>
+      <version>1.8</version>
+      <vendor>oracle</vendor>
+    </provides>
+    <configuration>
+      <jdkHome>C:\Program Files\Java\jdk1.8.0_112</jdkHome>
+    </configuration>
+  </toolchain>
+  <toolchain>
+    <type>jdk</type>
+    <provides>
+      <version>1.7</version>
+      <vendor>oracle</vendor>
+    </provides>
+    <configuration>
+      <jdkHome>C:\Program Files\Java\jdk1.7.0_80</jdkHome>
+    </configuration>
+  </toolchain>
+</toolchains>
 ```
-
-There currently is no setup yet to support a deployment build. This will be addressed shortly with configuration to deploy to Sonatype OSSRH (SNAPSHOT builds) and Maven Central (releases).
