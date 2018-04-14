@@ -23,14 +23,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=tenant1FileStore,tenant2FileStore,tenantRoutingStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=tenant1FileStore,tenant2FileStore,tenantRoutingStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=tenantRoutingStore
 
 # define tenantRoutingStore as a routing store
 simpleContentStores.customStore.tenantRoutingStore.type=tenantRoutingStore
 # store all non-routed content into the default file content store
-simpleContentStores.customStore.tenantRoutingStore.ref.fallbackStore=fileContentStore
+simpleContentStores.customStore.tenantRoutingStore.ref.fallbackStore=defaultTenantFileContentStore
 simpleContentStores.customStore.tenantRoutingStore.map.storeByTenant.ref.tenant1=tenant1FileStore
 simpleContentStores.customStore.tenantRoutingStore.map.storeByTenant.ref.tenant2=tenant2FileStore
 
