@@ -19,7 +19,7 @@ The last three elements are only relevant if you want to use the Share user inte
 
 # Relation with other stores
 
-This store should never be used just on its own. It always requires either a routing or aggregating store in front of it. The dummy store should only ever be used as a fallback / secondary store to provide content if content could not be found in another store.
+This store should never be used just on its own. It always requires either a routing or aggregating store in front of it. The dummy store should only ever be used as a fallback / secondary store to provide content if content could not be found in another store. If this store is used on its own, the Alfresco repository will not start/function correctly as various runtime-configuration and state files will not be available.
 
 # Supported configuration properties
 
