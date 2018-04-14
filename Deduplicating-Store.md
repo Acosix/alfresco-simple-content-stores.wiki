@@ -26,14 +26,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=myDedupStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=myDedupStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=myDedupStore
 
 # define myDedupStoreas a deduplicating store
 simpleContentStores.customStore.myDedupStore.type=deduplicatingFacadeStore
-# store deduplicated content in the default fileContentStore ("facade" the fileContentStore)
-simpleContentStores.customStore.myDedupStore.ref.backingStore=fileContentStore
+# store deduplicated content in the default fileContentStore ("facade" the defaultTenantFileContentStore)
+simpleContentStores.customStore.myDedupStore.ref.backingStore=defaultTenantFileContentStore
 # use the computationally simpler MD5 digest algorithm instead of the default SHA-512
 simpleContentStores.customStore.myDedupStore.value.digestAlgorithm=MD5
 ```
