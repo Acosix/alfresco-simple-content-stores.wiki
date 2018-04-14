@@ -40,8 +40,8 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=myCachingFileStore,mySlowFileStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=myCachingFileStore,mySlowFileStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=myCachingFileStore
 
 # define myCachingFileStore as a caching store
@@ -54,7 +54,7 @@ simpleContentStores.customStore.myCachingFileStore.value.cacheInbound=true
 simpleContentStores.customStore.myCachingFileStore.value.useStandardQuotaStrategy=true
 simpleContentStores.customStore.myCachingFileStore.value.standardQuotaMaxUsageBytes=1073741824
 
-simpleContentStores.customStore.mySlowFileStore.type=standardFileStore
+simpleContentStores.customStore.mySlowFileStore.type=defaultTenantFileContentStore
 # mandatory root directory path
 simpleContentStores.customStore.mySlowFileStore.value.rootDirectory=/mnt/slowHdd/alfresco/alf_data/contentstore
 simpleContentStores.customStore.mySlowFileStore.value.deleteEmptyDirs=true
