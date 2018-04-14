@@ -28,14 +28,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=specialStoreFileStore,lessSpecialFileStore,propertyRoutingStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=specialStoreFileStore,lessSpecialFileStore,propertyRoutingStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=propertyRoutingStore
 
 # define propertyRoutingStore as a property selector store
 simpleContentStores.customStore.propertyRoutingStore.type=selectorPropertyStore
 # store all non-routed content into the default file content store
-simpleContentStores.customStore.propertyRoutingStore.ref.fallbackStore=fileContentStore
+simpleContentStores.customStore.propertyRoutingStore.ref.fallbackStore=defaultTenantFileContentStore
 # route content based on value of property cm:storeName defined in aspect cm:storeSelector
 simpleContentStores.customStore.propertyRoutingStore.value.selectorClassName=cm:storeSelector
 simpleContentStores.customStore.propertyRoutingStore.value.selectorPropertyName=cm:storeName
