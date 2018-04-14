@@ -26,14 +26,14 @@ simpleContentStores.enabled=true
 
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
-simpleContentStores.customStores=collaborationSiteFileStore,managementSiteFileStore,siteRoutingStore
-# use the store as the global standard (instead of default fileContentStore)
+simpleContentStores.customStores=collaborationSiteFileStore,managementSiteFileStore,siteRoutingStore,defaultTenantFileContentStore
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=siteRoutingStore
 
 # define siteRoutingStore as a routing store
 simpleContentStores.customStore.siteRoutingStore.type=siteRoutingStore
 # store all non-routed content into the default file content store
-simpleContentStores.customStore.siteRoutingStore.ref.fallbackStore=fileContentStore
+simpleContentStores.customStore.siteRoutingStore.ref.fallbackStore=defaultTenantFileContentStore
 simpleContentStores.customStore.siteRoutingStore.map.storeBySitePreset.ref.site-dashboard=collaborationSiteFileStore
 simpleContentStores.customStore.siteRoutingStore.map.storeBySite.ref.management=managementSiteFileStore
 
