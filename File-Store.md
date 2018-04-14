@@ -1,5 +1,5 @@
 # Purpose
-This store is the equivalent of the default implementation of a file-based content store that comes with Alfresco out-of-the-box. Only minor adaptions have been made to make the content store work with the simplified alfresco-global configuration approach. The store allows storing of any content within a defined path of a file system accessible to the server process.
+This store is the equivalent of the default implementation of a file-based content store that comes with Alfresco out-of-the-box. Only minor adaptions have been made to make the content store work with the simplified configuration approach. The store allows storing of any content within a defined path of a file system accessible to the server process and is not capable of handling multi-tenancy.
 
 # Relation with other stores
 
@@ -28,7 +28,7 @@ simpleContentStores.enabled=true
 # define the names of stores to configure
 # (multiple stores can be listed in comma-separated fashion)
 simpleContentStores.customStores=myCustomFileStore
-# use the store as the global standard (instead of default fileContentStore)
+# use the store as the global standard (instead of defaultTenantFileContentStore)
 simpleContentStores.rootStore=myCustomFileStore
 
 # define myCustomFileStore as a file store
