@@ -1,5 +1,7 @@
 ## Enablement
 
+### Alfresco 5.0+
+
 This addon adds an alternative ContentStore subsystem variant _simple-content-stores_ to the default _unencrypted_ and Enterprise-only _cryptodoc_ variants. This new variant is not active by default and needs to be explicitely activated by setting either
 ```
 simpleContentStores.enabled=true
@@ -12,9 +14,19 @@ via the _alfresco-global.properties_ configuration file.
 
 The default configuration of the new subsystem variant will create and configure a single file-based content store nearly identical to the default file-based content store of the _unencrypted_ subsystem variant.
 
+### Alfresco 4.2
+
+This addon modifies the Alfresco Spring context, creating and configuring custom content store instances. It is not active by default and needs to be explicitely activated by setting
+```
+simpleContentStores.enabled=true
+```
+via the _alfresco-global.properties_ configuration file.
+
+The default configuration will create and configure a single file-based content store nearly identical to the default file-based content.
+
 ## Custom Stores
 
-This subsystem can be configured to create and configure additional content stores by using custom properties in either _alfresco-global.properties_ or a custom _\*.properties_ file inside the path _alfresco/extension/subsystems/ContentStore/simple-content-stores/simple-content-stores/_. The use of _alfresco-global.properties_ may be the most familiar to any Alfresco administrator as it is most often documented, but the alternative is considered the intended correct approach (any keys in _\*.properties_ files here have - by design of Alfresco subsystems - the final override over _alfresco-global.properites_ as far as the subsystem is concerned).
+This addon can be configured to create and configure additional content stores by using custom properties in either _alfresco-global.properties_, or a custom _\*.properties_ file inside the path _alfresco/extension/subsystems/ContentStore/simple-content-stores/simple-content-stores/_. The use of _alfresco-global.properties_ may be the most familiar to any Alfresco administrator as it is most often documented, but the alternative is considered the intended correct approach (any keys in _\*.properties_ files here have - by design of Alfresco subsystems - the final override over _alfresco-global.properites_ as far as the subsystem is concerned). Only for the Alfresco 4.2 specific branch of this addon is the _alfresco-global.properties_ file the only option, since that version does not use the subsystem approach for handling content stores.
 
 Content store configuration can be split into two main parts
 1. configuring a unique list (comma-separated) of content store IDs, used to refer to individual content store instances in all further configuration
@@ -26,7 +38,7 @@ Content store configuration can be split into two main parts
 The unique list of content store IDs is configured via
 ```
 # defaultTenantFileContentStore is the default file-based content store similar to
-# the unencrypted out-of-the-box ContentStore subsystem variant
+# the out-of-the-box ContentStore
 simpleContentStores.customStores=mySiteFileStore,mySiteRoutingStore,defaultTenantFileContentStore
 ```
 
@@ -65,10 +77,10 @@ The wiki pages for the individual content store types specify all the supported 
 
 ### Configuring the Root Store
 
-By default the Alfresco ContentService will use the default file-based store for storing any content. If custom stores have been configured, this has to be changed to use one of the custom stores as the entry point into the ContentStore subsystem. Only one content store can be defined as the root store, and any other custom content stores need to be set up as delegates of this store (via its type-specific configuration options) or they will not be used at all.
+By default the Alfresco ContentService will use the default file-based store for storing any content. If custom stores have been configured, this has to be changed to use one of the custom stores as the actual entry point into the configured custom ContentStore setup. Only one content store can be defined as the root store, and any other custom content stores need to be set up as delegates of this store (via its type-specific configuration options) or they will not be used at all.
 
 The root store can be configured by specifying
 ```
 simpleContentStores.rootStore=mySiteRoutingStore
 ```
-where the value must refer to a content store ID defined in the _customStores_ list.
+where the value must refer to a content store ID defined in the _customStores_ list. The default value of this addon is _defaultTenantFileContentStore_.
