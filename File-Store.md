@@ -18,7 +18,7 @@ This store can be selected by using the store type **_standardFileStore_**.
 | deleteEmptyDirs | value | true/false to allow store to delete empty directories | false | yes |
 | fixedLimit | value | the fixed file size limit for content items stored in this store | | yes |
 | contentLimitProvider | ref | the limit provider for content items stored in this store | | yes |
-| fileContentUrlProvider | ref | the provider for generation of content URLs of new items in this store | | yes |
+| fileContentUrlProvider | ref | the provider for generation of content URLs of new items in this store (Alfresco 5.2+ only) | | yes |
 
 # Configuration example
 
